@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none" role="img" aria-label="Mouv49">
+  <defs>
+    <linearGradient id="mouv49-rail" x1="8" y1="50" x2="54" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="mouv49-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A2540"/>
+      <stop offset="100%" stop-color="#071629"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Compact Monogram Mark -->
+  <g transform="translate(2, 4)">
+    <rect x="0" y="0" width="56" height="56" rx="14" fill="url(#mouv49-bg)" stroke="#00E5FF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Subtle transit rail guide -->
+    <path d="M10 43H46" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Dynamic M blending tram rail & bus route curves -->
+    <path d="M13 41V22.5C13 18.9 17.2 17.1 19.8 19.6L28 27.6L36.2 19.6C38.8 17.1 43 18.9 43 22.5V41"
+          stroke="url(#mouv49-rail)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Express route node / tram head dot -->
+    <circle cx="28" cy="28" r="3" fill="#FFFFFF"/>
+    <circle cx="13" cy="41" r="2.2" fill="#00E5FF"/>
+    <circle cx="43" cy="41" r="2.2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(72, 0)">
+    <text x="0" y="40" fill="#FFFFFF" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.04em">Mouv</text>
+    <!-- 49 Department Accent Badge -->
+    <rect x="91" y="16" width="44" height="28" rx="7" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1.25"/>
+    <text x="113" y="36" text-anchor="middle" fill="#00E5FF" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.02em">49</text>
+    <!-- Subtle Descriptor -->
+    <text x="1" y="53" fill="#94A3B8" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.16em">RÉSEAU &amp; DIRECT</text>
+  </g>
+</svg>

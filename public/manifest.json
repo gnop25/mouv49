@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "Mouv49",
+  "short_name": "Mouv49",
+  "description": "Mouv49 : suivi 3D en temps réel des bus et tramways (Angers, Saumur, Cholet, Paris, Nantes, Montpellier), fiches horaires et itinéraires.",
+  "start_url": "/?tab=map",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#008E8C",
+  "background_color": "#090d16",
+  "lang": "fr-FR",
+  "dir": "ltr",
+  "categories": ["navigation", "travel", "transportation"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Carte 3D Temps Réel",
+      "short_name": "Carte",
+      "description": "Voir la carte 3D des bus et tramways en temps réel",
+      "url": "/?tab=map",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Calculateur d'Itinéraire",
+      "short_name": "Itinéraires",
+      "description": "Calculer un trajet en tramway ou bus",
+      "url": "/?tab=itinerary",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

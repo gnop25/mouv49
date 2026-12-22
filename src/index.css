@@ -1,0 +1,578 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark, body.dark {
+    background-color: #0B0F19;
+    color: #F8FAFC;
+  }
+
+  input, textarea, [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(71, 85, 105, 0.5) transparent;
+}
+
+/* 3D Mapbox / MapLibre Canvas Container */
+.mouv49-map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.mouv49-map-canvas .mapboxgl-canvas,
+.mouv49-map-canvas .maplibregl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+.mouv49-map-canvas .mapboxgl-ctrl-logo,
+.mouv49-map-canvas .maplibregl-ctrl-logo {
+  opacity: 0.55;
+  transform: scale(0.85);
+  transform-origin: bottom left;
+}
+
+/* 3D Vehicle Ground Shadow & Smooth GPU Compositing */
+.vehicle-3d-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.vehicle-3d-rotator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+  position: relative;
+}
+
+.vehicle-3d-shadow {
+  position: absolute;
+  inset: 2px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.18) 60%, rgba(15, 23, 42, 0) 85%);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.dark .vehicle-3d-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 60%, rgba(0, 0, 0, 0) 85%);
+}
+
+/* Hide scrollbars on horizontal filter ribbons */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth page, sheet & commune mode transitions */
+@keyframes mouvTabEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mouvSheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mouvBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mouv-tab-enter {
+  animation: mouvTabEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+.mouv-sheet-in {
+  animation: mouvSheetIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+.mouv-backdrop-in {
+  animation: mouvBackdropIn 200ms ease-out both;
+}
+
+@keyframes mouvAuthSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes mouvAuthSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-26px, 0, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+.mouv-auth-slide-next {
+  animation: mouvAuthSlideNext 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
+}
+
+.mouv-auth-slide-prev {
+  animation: mouvAuthSlidePrev 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes mouvAuthStaggerNext {
+  from {
+    opacity: 0;
+    transform: translate3d(34px, 0, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes mouvAuthStaggerPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-34px, 0, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+.mouv-auth-stagger-next {
+  animation: mouvAuthStaggerNext 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(55ms * var(--li, 0));
+  will-change: transform, opacity, filter;
+}
+
+.mouv-auth-stagger-prev {
+  animation: mouvAuthStaggerPrev 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(55ms * var(--li, 0));
+  will-change: transform, opacity, filter;
+}
+
+@keyframes mouvAuthGlowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+.mouv-auth-glow {
+  animation: mouvAuthGlowPulse 6s ease-in-out infinite;
+}
+
+@keyframes mouvTopProgress {
+  0% {
+    transform: translate3d(-100%, 0, 0) scaleX(0.35);
+  }
+  50% {
+    transform: translate3d(15%, 0, 0) scaleX(0.55);
+  }
+  100% {
+    transform: translate3d(115%, 0, 0) scaleX(0.35);
+  }
+}
+
+.mouv-top-progress {
+  animation: mouvTopProgress 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes mouvSivSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mouv-siv-swap {
+  animation: mouvSivSwap 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+button,
+[role="tab"] {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:focus-visible,
+[role="tab"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.6);
+}
+
+button:not(:disabled):active,
+[role="tab"]:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mouv-tab-enter,
+  .mouv-sheet-in,
+  .mouv-backdrop-in,
+  .mouv-auth-slide-next,
+  .mouv-auth-slide-prev,
+  .mouv-auth-stagger-next,
+  .mouv-auth-stagger-prev,
+  .mouv-auth-glow,
+  .mouv-top-progress,
+  .mouv-siv-swap {
+    animation: none;
+    filter: none;
+  }
+  button,
+  [role="tab"] {
+    transition: none;
+  }
+  button:not(:disabled):active,
+  [role="tab"]:active {
+    transform: none;
+  }
+}
+
+/* SplashScreen choreographed animations (0s -> 4.3s) */
+@keyframes mouvSplashDraw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes mouvSplashRadarIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes mouvSplashStopPop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mouvSplashPulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+
+@keyframes mouvSplashHubIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mouvSplashWordmarkIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mouvSplashShimmer {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mouvSplashHaloIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mouvSplashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes mouvSplashExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.mouv-splash-root {
+  will-change: opacity, transform;
+}
+
+.mouv-splash-grid-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mouvSplashDraw 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mouv-splash-arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mouvSplashDraw 1180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mouv-splash-radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mouvSplashRadarIn 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mouv-splash-stop-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mouvSplashStopPop 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mouv-splash-hub-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mouvSplashHubIn 460ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
+}
+
+.mouv-splash-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mouvSplashPulse 1450ms cubic-bezier(0.22, 1, 0.36, 1) 700ms infinite;
+}
+
+.mouv-splash-pulse-ring-delay {
+  animation-delay: 1180ms;
+}
+
+.mouv-splash-halo {
+  animation: mouvSplashHaloIn 950ms cubic-bezier(0.22, 1, 0.36, 1) 780ms both;
+  will-change: opacity, transform;
+}
+
+.mouv-splash-wordmark {
+  animation: mouvSplashWordmarkIn 820ms cubic-bezier(0.22, 1, 0.36, 1) 760ms both;
+  will-change: opacity, transform;
+}
+
+.mouv-splash-shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(165, 243, 252, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
+  width: 48%;
+  animation: mouvSplashShimmer 1150ms cubic-bezier(0.4, 0, 0.2, 1) 1700ms both;
+}
+
+.mouv-splash-subtitle {
+  animation: mouvSplashWordmarkIn 720ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms both;
+  will-change: opacity, transform;
+}
+
+.mouv-splash-progress {
+  transform-origin: left center;
+  animation: mouvSplashProgress 3650ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+.mouv-splash-exit {
+  animation: mouvSplashExit 440ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mouv-splash-grid-line,
+  .mouv-splash-arc {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .mouv-splash-radar-ring,
+  .mouv-splash-stop-dot,
+  .mouv-splash-hub-dot,
+  .mouv-splash-halo,
+  .mouv-splash-wordmark,
+  .mouv-splash-subtitle,
+  .mouv-splash-progress {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .mouv-splash-shimmer,
+  .mouv-splash-pulse-ring {
+    animation: none;
+    opacity: 0;
+  }
+  .mouv-splash-exit {
+    animation: none;
+    opacity: 0;
+  }
+}

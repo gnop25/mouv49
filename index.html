@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://appleid.apple.com https://www.google.com https:; img-src 'self' data: blob: https://tiles.openfreemap.org https://*.openfreemap.org https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://api.mapbox.com https://*.tiles.mapbox.com https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https:; font-src 'self' data: https://fonts.gstatic.com https://tiles.openfreemap.org https:; worker-src 'self' blob: https:; child-src 'self' blob:; connect-src 'self' ws: wss: data: blob: https://tiles.openfreemap.org https://*.openfreemap.org https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com https://nominatim.openstreetmap.org https://ara-api.enroute.mobi https://notify.ratpdev.com https:;"
+    />
+    <title>Mouv49 — Carte 3D Bus & Tramway Temps Réel</title>
+    <meta name="description" content="Mouv49 : suivi 3D en temps réel des bus et tramways (Angers, Saumur, Cholet, Paris, Nantes, Montpellier), horaires de passage en direct, lignes et itinéraires." />
+    <meta property="og:title" content="Mouv49 — Carte 3D Bus & Tramway Temps Réel" />
+    <meta property="og:description" content="Suivi 3D en temps réel des bus et tramways : positions GPS exactes sur le tracé, arrêts, fiches horaires et itinéraires." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#008E8C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mouv49" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icon-mouv49.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-teal-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js?v=4').then((reg) => reg.update()).catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

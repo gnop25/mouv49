@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Mouv49 user profile and network preference",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "User email if provided",
+          "maxLength": 160
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "User phone number in E.164 format if provided",
+          "maxLength": 24
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL",
+          "maxLength": 512
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Primary Firebase auth provider ID",
+          "maxLength": 40
+        },
+        "preferredCity": {
+          "type": "string",
+          "description": "Preferred Mouv49 city network",
+          "enum": ["angers", "saumur", "cholet", "nantes", "lemans", "rennes", "laroche", "paris", "montpellier", "aleop"]
+        },
+        "preferredCommune": {
+          "type": "string",
+          "description": "Last isolated commune filter",
+          "maxLength": 80
+        },
+        "isPro": {
+          "type": "boolean",
+          "description": "Optional Pro tier flag"
+        },
+        "uiPrefs": {
+          "type": "object",
+          "description": "Synced interface preferences",
+          "properties": {
+            "is2D": { "type": "boolean" },
+            "pitch": { "type": "number", "minimum": 0, "maximum": 75 },
+            "tftTheme": { "type": "string", "enum": ["night", "contrast", "led"] },
+            "splashSoundEnabled": { "type": "boolean" },
+            "modeFilter": { "type": "string", "enum": ["all", "tram", "bus"] },
+            "themeMode": { "type": "string", "enum": ["auto", "light", "dark"] }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": ["uid", "displayName", "providerId", "preferredCity", "createdAt", "updatedAt"]
+    },
+    "UserFavoriteDoc": {
+      "title": "UserFavoriteDoc",
+      "description": "Saved favorite line, stop, or trip synced per user and city",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Favorite document identifier",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cityId": {
+          "type": "string",
+          "description": "Transit network city identifier",
+          "enum": ["angers", "saumur", "cholet", "nantes", "lemans", "rennes", "laroche", "paris", "montpellier", "aleop"]
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of saved favorite",
+          "enum": ["line", "stop", "trip"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the favorite",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Display subtitle or direction",
+          "maxLength": 200
+        },
+        "routeId": {
+          "type": "string",
+          "description": "Associated GTFS route ID if applicable",
+          "maxLength": 128
+        },
+        "stopId": {
+          "type": "string",
+          "description": "Associated GTFS stop ID if applicable",
+          "maxLength": 128
+        },
+        "color": {
+          "type": "string",
+          "description": "Line hex color",
+          "maxLength": 16
+        },
+        "textColor": {
+          "type": "string",
+          "description": "Line badge text color",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": ["id", "ownerId", "cityId", "type", "title", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile document isolated per owner UID"
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": {
+        "$ref": "#/entities/UserFavoriteDoc"
+      },
+      "description": "Synced favorite transit lines, stops, and trips owned by the user"
+    }
+  }
+}

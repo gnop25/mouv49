@@ -1,0 +1,129 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidCity(city) {
+      return city is string && city in ['angers', 'saumur', 'cholet', 'nantes', 'lemans', 'rennes', 'laroche', 'paris', 'montpellier', 'aleop'];
+    }
+
+    function isValidUiPrefs(prefs) {
+      return prefs is map
+        && prefs.keys().hasOnly(['is2D', 'pitch', 'tftTheme', 'splashSoundEnabled', 'modeFilter', 'themeMode'])
+        && (!('is2D' in prefs) || prefs.is2D is bool)
+        && (!('pitch' in prefs) || (prefs.pitch is number && prefs.pitch >= 0 && prefs.pitch <= 75))
+        && (!('tftTheme' in prefs) || (prefs.tftTheme is string && prefs.tftTheme in ['night', 'contrast', 'led']))
+        && (!('splashSoundEnabled' in prefs) || prefs.splashSoundEnabled is bool)
+        && (!('modeFilter' in prefs) || (prefs.modeFilter is string && prefs.modeFilter in ['all', 'tram', 'bus']))
+        && (!('themeMode' in prefs) || (prefs.themeMode is string && prefs.themeMode in ['auto', 'light', 'dark']));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'providerId', 'preferredCity', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phoneNumber', 'photoURL', 'providerId', 'preferredCity', 'preferredCommune', 'isPro', 'uiPrefs', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.providerId is string && data.providerId.size() >= 1 && data.providerId.size() <= 40
+        && isValidCity(data.preferredCity)
+        && (!('preferredCommune' in data) || (data.preferredCommune is string && data.preferredCommune.size() <= 80))
+        && (!('isPro' in data) || data.isPro is bool)
+        && (!('uiPrefs' in data) || isValidUiPrefs(data.uiPrefs))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 24))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFavorite(data, userId, favoriteId) {
+      return data.keys().hasAll(['id', 'ownerId', 'cityId', 'type', 'title', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'cityId', 'type', 'title', 'subtitle', 'routeId', 'stopId', 'color', 'textColor', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.id == favoriteId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && isValidCity(data.cityId)
+        && data.type is string && data.type in ['line', 'stop', 'trip']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 200))
+        && (!('routeId' in data) || (data.routeId is string && data.routeId.size() <= 128))
+        && (!('stopId' in data) || (data.stopId is string && data.stopId.size() <= 128))
+        && (!('color' in data) || (data.color is string && data.color.size() <= 16))
+        && (!('textColor' in data) || (data.textColor is string && data.textColor.size() <= 16))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 3. Isolated User Profile Collection (strict owner-only PII protection)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'phoneNumber', 'photoURL', 'providerId', 'preferredCity', 'preferredCommune', 'isPro', 'uiPrefs', 'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // 4. Master-Gated Favorites Subcollection
+      match /favorites/{favoriteId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(favoriteId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(favoriteId)
+          && isValidFavorite(incoming(), userId, favoriteId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(favoriteId)
+          && isValidFavorite(incoming(), userId, favoriteId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'cityId', 'type', 'title', 'subtitle', 'routeId', 'stopId', 'color', 'textColor', 'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(favoriteId);
+      }
+    }
+  }
+}

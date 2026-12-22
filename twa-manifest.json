@@ -1,0 +1,43 @@
+{
+  "packageId": "fr.irigo.angers.app",
+  "host": "ais-pre-cekpak7uba5sbnbgpftbok-295777288664.europe-west2.run.app",
+  "name": "Irigo Angers - Bus & Tram Temps Réel",
+  "launcherName": "Irigo Angers",
+  "display": "standalone",
+  "themeColor": "#008E8C",
+  "themeColorDark": "#090d16",
+  "navigationColor": "#008E8C",
+  "navigationColorDark": "#090d16",
+  "navigationDividerColor": "#00000000",
+  "navigationDividerColorDark": "#00000000",
+  "backgroundColor": "#090d16",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-cekpak7uba5sbnbgpftbok-295777288664.europe-west2.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-cekpak7uba5sbnbgpftbok-295777288664.europe-west2.run.app/pwa-maskable-512x512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "irigo-release"
+  },
+  "splashScreenFadeOutDuration": 300,
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "features": {
+    "playBilling": {
+      "enabled": false
+    },
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "admob": {
+    "appId": "ca-app-pub-6135462090354385~1356486600",
+    "bannerAdUnitId": "ca-app-pub-6135462090354385/5111898789",
+    "adaptiveBanner": true
+  }
+}
